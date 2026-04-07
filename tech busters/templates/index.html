@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivilEase</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-mark">CE</div>
+        <div>
+          <div>CivilEase</div>
+          <div class="brand-sub">Legal guidance prototype</div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#prototype">Prototype</a>
+        <a href="#flows">Use cases</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">◐</button>
+        <button class="primary-btn" id="launchDemoBtn">Launch Demo</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero reveal-on-scroll">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">AI × Consumer Law × Writ Maintainability</span>
+          <h1>Understand the right legal path before filing in the wrong forum.</h1>
+          <p>
+            CivilEase is a legal-tech prototype that helps users understand forum hierarchy, writ maintainability, and consumer law remedy routes in plain language before taking the wrong legal step.
+          </p>
+
+          <div class="hero-actions">
+            <button class="primary-btn" id="scrollToPrototypeBtn">Try the prototype</button>
+            <button class="ghost-btn">View legal flow</button>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-card">
+              <strong>3</strong>
+              <span>Core laws highlighted</span>
+            </div>
+            <div class="stat-card">
+              <strong>1</strong>
+              <span>Focused legal question</span>
+            </div>
+            <div class="stat-card">
+              <strong>24 hrs</strong>
+              <span>Hackathon-ready scope</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="assistant-header">
+            <h3>Live guidance preview</h3>
+            <span class="tag">Prototype UI</span>
+          </div>
+
+          <div class="assistant-thread">
+            <div class="bubble user">
+              I lost before the National Commission in appeal. Can I approach the High Court?
+            </div>
+            <div class="bubble ai">
+              Likely issue identified: maintainability of supervisory remedy. The system will check whether the order arose under Section 58 and then explain Article 227 in plain language.
+            </div>
+            <div class="bubble ai">
+              Next, it shows the forum path, likely remedy options, and a note that final legal advice depends on facts and counsel review.
+            </div>
+          </div>
+
+          <div class="tag-row">
+            <span class="tag">Article 227</span>
+            <span class="tag">Section 58</span>
+            <span class="tag">Section 67</span>
+            <span class="tag">National Commission</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal-on-scroll" id="features">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Frontend modules</h2>
+            <p>A polished legal-tech interface that looks trustworthy, premium, and demo-ready.</p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">01</div>
+            <h3>Issue intake form</h3>
+            <p>Users enter forum level, type of order, facts, and relief sought through a guided form.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">02</div>
+            <h3>Legal issue detection</h3>
+            <p>The system highlights likely maintainability and remedy-route issues based on the facts entered.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">03</div>
+            <h3>Plain-language output</h3>
+            <p>The answer panel breaks down issue, law, and next step in simple language.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal-on-scroll" id="prototype">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Prototype screen</h2>
+            <p>This is the main demo area for judging. It is now wired to the backend.</p>
+          </div>
+        </div>
+
+        <div class="app-shell">
+          <section class="form-card">
+            <h3 class="card-head">Case intake</h3>
+            <p class="card-sub">Capture just enough information to route the legal issue.</p>
+
+            <div class="form-grid">
+              <label>
+                Forum involved
+                <select id="forum">
+                  <option>National Commission</option>
+                  <option>State Commission</option>
+                  <option>District Commission</option>
+                </select>
+              </label>
+
+              <label>
+                Nature of order
+                <select id="orderType">
+                  <option>Appellate order</option>
+                  <option>Interim order</option>
+                  <option>Final order</option>
+                  <option>Execution-related order</option>
+                </select>
+              </label>
+
+              <label>
+                Relief sought
+                <select id="relief">
+                  <option>Challenge the order</option>
+                  <option>Seek stay</option>
+                  <option>Understand remedy path</option>
+                </select>
+              </label>
+
+              <label>
+                Relevant statute
+                <select id="statute">
+                  <option>Consumer Protection Act, 2019</option>
+                  <option>Consumer Protection Act, 1986</option>
+                </select>
+              </label>
+
+              <label class="full">
+                  Brief facts
+                 <div class="example-chips">
+                 <button type="button" class="chip" data-fill="National Commission dismissed appeal arising from State Commission order. User wants to know whether Article 227 petition before the High Court is maintainable.">Writ maintainability</button>
+                 <button type="button" class="chip" data-fill="State Commission passed final order. User is unsure whether appeal lies before National Commission or whether another remedy should be used.">Wrong forum confusion</button>
+                  <button type="button" class="chip" data-fill="Execution order was passed and the user wants to know the correct challenge route and whether supervisory jurisdiction can be invoked.">Execution order</button>
+                  </div>
+                  <textarea id="facts" placeholder="Example: National Commission dismissed appeal arising from State Commission order. User wants to know whether Article 227 petition before the High Court is maintainable."></textarea>
+                </label>
+              </div>
+
+            <div class="mini-actions">
+              <button class="primary-btn" id="analyzeBtn">Analyze issue</button>
+              <button class="ghost-btn" id="fillSampleBtn">Fill sample case</button>
+            </div>
+
+            <div class="soft-note">
+              This form is intentionally short for demo speed. It collects only the facts needed to show the legal route clearly.
+            </div>
+          </section>
+
+          <section class="output-card">
+            <h3 class="card-head">AI output preview</h3>
+            <p class="card-sub">This panel is now connected to the Flask backend.</p>
+
+            <div class="result-block result-animate">
+              <h4>Issue identified</h4>
+              <p id="issueText">Maintainability of a writ petition under Article 227 against an order of the National Commission.</p>
+            </div>
+
+            <div class="result-block result-animate">
+              <h4>Relevant laws</h4>
+              <ul id="lawsList">
+                <li>Article 227 of the Constitution of India</li>
+                <li>Section 58 of the Consumer Protection Act, 2019</li>
+                <li>Section 67 of the Consumer Protection Act, 2019</li>
+              </ul>
+            </div>
+
+            <div class="result-block result-animate">
+              <h4>Plain-language explanation</h4>
+              <p id="plainText">The system explains the likely legal route in simple language.</p>
+            </div>
+
+            <div class="result-block result-animate">
+              <h4>Suggested next step</h4>
+              <div class="result-block result-animate">
+ 
+              <p id="nextStepText">Check the exact order and verify the right procedural remedy before filing.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+      <section class="section reveal-on-scroll" id="dataset">
+     <div class="container">
+      <div class="section-title">
+     <div>
+        <h2>Dataset-ready architecture</h2>
+        <p>This prototype currently uses guided logic, and is designed to expand into large-scale legal datasets for case reasoning, procedural guidance, and precedent-aware responses.</p>
+      </div>
+    </div>
+
+    <div class="dataset-grid">
+      <article class="dataset-card result-animate">
+        <span class="dataset-badge">Current</span>
+        <h3>Stable demo pipeline</h3>
+        <p>Fast rule-based legal issue detection for hackathon reliability, clear outputs, and guided procedural next steps.</p>
+      </article>
+
+      <article class="dataset-card result-animate">
+        <span class="dataset-badge">Next</span>
+        <h3>Retrieval over judgments</h3>
+        <p>Can later connect to Indian legal Q&A datasets, structured case summaries, and precedent retrieval systems.</p>
+      </article>
+
+      <article class="dataset-card result-animate">
+        <span class="dataset-badge">Scale</span>
+        <h3>Broader legal coverage</h3>
+        <p>Expandable to consumer, civil, criminal, bail, constitutional, and procedural guidance use cases.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+    <section class="section reveal-on-scroll" id="flows">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Demo-ready user flows</h2>
+            <p>Use these flows during judging so the product value becomes instantly clear.</p>
+          </div>
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-card">
+            <h3>Writ maintainability</h3>
+            <p>User lost before the National Commission and wants to know if Article 227 is maintainable.</p>
+          </article>
+          <article class="case-card">
+            <h3>Wrong forum confusion</h3>
+            <p>User is unsure whether to file appeal, writ, or use another statutory remedy.</p>
+          </article>
+          <article class="case-card">
+            <h3>Execution-stage mismatch</h3>
+            <p>User has an execution-related order and needs the correct challenge path.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>What to build next</h2>
+            <p>Once this prototype works, you can add prompt logic, law cards, and better guidance generation.</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="glass-card step-card">
+              <strong>Connect the form to legal prompt logic</strong>
+              <div class="step-text">Turn the selected fields into a structured prompt or rule engine input.</div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="glass-card step-card">
+              <strong>Add law-card references</strong>
+              <div class="step-text">Make the cited laws visible and clickable in the result area.</div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="glass-card step-card">
+              <strong>Generate final guidance</strong>
+              <div class="step-text">Return issue, explanation, next step, and disclaimer in one polished response.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      CivilEase prototype for hackathon demonstration only. This UI is for educational legal guidance, not final legal advice.
+    </div>
+  </footer>
+</body>
+</html>
